@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pırıl — Ev & Ofis Temizlik Hizmeti</title>
+<meta name="description" content="Pırıl ile eviniz ve ofisiniz pırıl pırıl. Şeffaf fiyat, güvenilir ekip, anında online randevu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230ea5b7'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7fbfd;
+    --bg-alt:#eef7fb;
+    --card:#ffffff;
+    --ink:#0e2a3a;
+    --ink-soft:#4a6472;
+    --line:#dbeaf1;
+    --brand:#0ea5b7;
+    --brand-dark:#0b7f8d;
+    --brand-soft:#e2f5f8;
+    --accent:#ff9f43;
+    --ok:#16a34a;
+    --shadow:0 10px 30px rgba(14,42,58,.08);
+    --shadow-lg:0 20px 50px rgba(14,42,58,.12);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif,"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji";
+    background:var(--bg);color:var(--ink);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 22px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 26px;border-radius:999px;font-weight:700;font-size:1rem;
+    border:none;cursor:pointer;transition:.2s ease;white-space:nowrap;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(14,165,183,.35)}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px)}
+  .btn-ghost{background:var(--brand-soft);color:var(--brand-dark)}
+  .btn-ghost:hover{background:#d2eff4}
+  .btn-wa{background:#25d366;color:#08351a;box-shadow:0 8px 20px rgba(37,211,102,.35)}
+  .btn-wa:hover{background:#1ebe5b;transform:translateY(-2px)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,251,253,.85);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;letter-spacing:-.5px}
+  .logo-mark{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--brand),#4fd1dc);
+    display:grid;place-items:center;color:#fff;font-size:1.2rem;
+    box-shadow:0 6px 14px rgba(14,165,183,.35);
+  }
+  .nav-links{display:flex;gap:26px;font-weight:600;color:var(--ink-soft);font-size:.95rem}
+  .nav-links a:hover{color:var(--brand-dark)}
+  .nav-cta{display:flex;gap:10px}
+  .burger{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+
+  /* Hero */
+  .hero{padding:70px 0 60px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;background:var(--brand-soft);
+    color:var(--brand-dark);font-weight:700;font-size:.85rem;padding:7px 15px;border-radius:999px;margin-bottom:20px;
+  }
+  .hero h1{font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.1;letter-spacing:-1.5px;font-weight:800}
+  .hero h1 span{color:var(--brand)}
+  .hero p.lead{font-size:1.12rem;color:var(--ink-soft);margin:20px 0 30px;max-width:520px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-badges{display:flex;gap:24px;margin-top:34px;flex-wrap:wrap}
+  .hero-badges div{display:flex;flex-direction:column}
+  .hero-badges b{font-size:1.5rem;color:var(--ink)}
+  .hero-badges small{color:var(--ink-soft);font-size:.85rem}
+  .hero-art{
+    position:relative;aspect-ratio:1/1;border-radius:28px;
+    background:
+      radial-gradient(circle at 30% 20%, #d8f3f7 0%, transparent 55%),
+      radial-gradient(circle at 80% 80%, #ffe8cf 0%, transparent 50%),
+      linear-gradient(160deg,#eaf7fa,#f4fbfd);
+    border:1px solid var(--line);box-shadow:var(--shadow-lg);
+    display:grid;place-items:center;overflow:hidden;
+  }
+  .bubble{
+    position:absolute;border-radius:50%;background:#fff;box-shadow:var(--shadow);
+    display:grid;place-items:center;font-size:1.6rem;
+  }
+  .b1{width:78px;height:78px;top:12%;left:12%}
+  .b2{width:64px;height:64px;top:60%;right:12%}
+  .b3{width:52px;height:52px;top:16%;right:20%}
+  .hero-core{font-size:5rem;filter:drop-shadow(0 12px 20px rgba(14,165,183,.3))}
+  .sparkle{position:absolute;font-size:1.6rem;animation:tw 2.6s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+
+  /* Sections */
+  section{padding:64px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 44px}
+  .sec-head h2{font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-1px;margin-bottom:12px}
+  .sec-head p{color:var(--ink-soft);font-size:1.05rem}
+
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;transition:.25s ease;
+  }
+  .svc:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#bfe6ee}
+  .svc-icon{
+    width:52px;height:52px;border-radius:14px;background:var(--brand-soft);
+    display:grid;place-items:center;font-size:1.6rem;margin-bottom:16px;
+  }
+  .svc h3{font-size:1.15rem;margin-bottom:8px}
+  .svc p{color:var(--ink-soft);font-size:.94rem}
+  .svc .price-from{margin-top:14px;font-weight:700;color:var(--brand-dark);font-size:.9rem}
+
+  /* Calculator */
+  #hesapla{background:var(--bg-alt)}
+  .calc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+  .field{margin-bottom:22px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:9px}
+  .field .hint{font-weight:500;color:var(--ink-soft);font-size:.82rem}
+  .seg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .seg.three{grid-template-columns:repeat(3,1fr)}
+  .seg button{
+    padding:13px 10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+    font-weight:600;font-size:.9rem;cursor:pointer;color:var(--ink-soft);transition:.15s;
+  }
+  .seg button:hover{border-color:#bfe6ee}
+  .seg button.active{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
+    border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:.87rem;cursor:pointer;transition:.15s;color:var(--ink-soft);
+  }
+  .chip:hover{border-color:#bfe6ee}
+  .chip.active{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+  .chip .plus{font-weight:800}
+  input[type=range]{width:100%;accent-color:var(--brand);height:6px}
+  .range-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .range-row b{color:var(--brand-dark);font-size:1.05rem}
+  .range-scale{display:flex;justify-content:space-between;font-size:.75rem;color:var(--ink-soft);margin-top:4px}
+
+  .total-card{position:sticky;top:92px}
+  .total-card .label{font-size:.9rem;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+  .total-price{font-size:3rem;font-weight:800;letter-spacing:-2px;margin:6px 0 2px;color:var(--ink)}
+  .total-price small{font-size:1.2rem;font-weight:700;color:var(--ink-soft)}
+  .total-note{font-size:.82rem;color:var(--ink-soft);margin-bottom:22px}
+  .breakdown{border-top:1px dashed var(--line);padding-top:18px;margin-bottom:22px;display:grid;gap:9px}
+  .brow{display:flex;justify-content:space-between;font-size:.9rem;color:var(--ink-soft)}
+  .brow.disc{color:var(--ok);font-weight:600}
+  .brow.total{color:var(--ink);font-weight:800;font-size:1rem;border-top:1px solid var(--line);padding-top:9px}
+  .total-card .btn{width:100%}
+
+  /* Booking */
+  .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  form .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .control{
+    width:100%;padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);
+    background:#fff;font:inherit;font-size:.95rem;color:var(--ink);transition:.15s;
+  }
+  .control:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(14,165,183,.12)}
+  textarea.control{resize:vertical;min-height:92px}
+  .req{color:var(--accent)}
+  .form-note{font-size:.82rem;color:var(--ink-soft);margin:14px 0 18px;display:flex;gap:8px}
+  .info-side{display:grid;gap:16px}
+  .info-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;gap:14px}
+  .info-card .ic{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--brand-soft);display:grid;place-items:center;font-size:1.3rem}
+  .info-card h4{font-size:1rem;margin-bottom:3px}
+  .info-card p{font-size:.88rem;color:var(--ink-soft)}
+
+  /* Trust strip */
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .trust div b{display:block;font-size:1.9rem;color:var(--brand-dark);letter-spacing:-1px}
+  .trust div span{font-size:.88rem;color:var(--ink-soft)}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
+  .step .num{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+  .step h3{font-size:1.1rem;margin-bottom:8px}
+  .step p{font-size:.92rem;color:var(--ink-soft)}
+
+  /* Footer */
+  footer{background:#0e2a3a;color:#c9dbe4;padding:54px 0 26px;margin-top:20px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:14px;letter-spacing:.3px}
+  footer a:hover{color:#4fd1dc}
+  .foot-links{display:grid;gap:9px;font-size:.9rem}
+  .foot-brand p{font-size:.9rem;margin-top:12px;max-width:280px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;font-size:.82rem;flex-wrap:wrap;gap:10px}
+
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);
+    background:#0e2a3a;color:#fff;padding:14px 22px;border-radius:12px;font-weight:600;
+    box-shadow:var(--shadow-lg);transition:.35s;z-index:200;font-size:.92rem;
+  }
+  .toast.show{transform:translate(-50%,0)}
+
+  @media(max-width:900px){
+    .hero-grid,.calc-grid,.book-grid,.services,.steps{grid-template-columns:1fr}
+    .services{grid-template-columns:repeat(2,1fr)}
+    .trust{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .nav-cta{display:none}
+    .burger{display:block}
+    .hero-art{max-width:420px;margin:0 auto;width:100%}
+    .total-card{position:static}
+  }
+  @media(max-width:560px){
+    .services,.seg,.seg.three,.foot-grid{grid-template-columns:1fr}
+    form .two{grid-template-columns:1fr}
+    .hero-badges{gap:18px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark">✦</span> Pırıl
+    </a>
+    <nav class="nav-links">
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#hesapla">Fiyat Hesapla</a>
+      <a href="#randevu">Randevu</a>
+      <a href="#nasil">Nasıl Çalışır</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="#hesapla">Ücretsiz Fiyat Al</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menü">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">🧼 Güvenilir • Sigortalı • Şeffaf Fiyat</span>
+        <h1>Eviniz ve ofisiniz<br><span>pırıl pırıl</span> olsun.</h1>
+        <p class="lead">Deneyimli ekibimizle ev ve ofis temizliği artık çok kolay. 30 saniyede fiyatınızı öğrenin, tek tıkla randevunuzu oluşturun. Sürpriz ücret yok.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#hesapla">Fiyatımı Hesapla →</a>
+          <a class="btn btn-ghost" href="#hizmetler">Hizmetleri Gör</a>
+        </div>
+        <div class="hero-badges">
+          <div><b>4.900+</b><small>Mutlu müşteri</small></div>
+          <div><b>4.9/5</b><small>Ortalama puan</small></div>
+          <div><b>%100</b><small>Memnuniyet garantisi</small></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="sparkle" style="top:18%;left:34%;animation-delay:.2s">✦</span>
+        <span class="sparkle" style="top:74%;left:22%;animation-delay:1.1s">✦</span>
+        <span class="sparkle" style="top:40%;right:14%;animation-delay:.6s">✧</span>
+        <div class="bubble b1">🧹</div>
+        <div class="bubble b2">🫧</div>
+        <div class="bubble b3">🧽</div>
+        <div class="hero-core">✨</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="hizmetler">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Hangi temizliğe ihtiyacınız var?</h2>
+        <p>Her mekân ve ihtiyaç için profesyonel çözümler. Tümü sigortalı ekip ve kaliteli malzemelerle.</p>
+      </div>
+      <div class="services" id="serviceCards"></div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section style="padding-top:0">
+    <div class="wrap trust">
+      <div><b>7/24</b><span>Online randevu</span></div>
+      <div><b>2 saat</b><span>İçinde geri dönüş</span></div>
+      <div><b>Sigortalı</b><span>Ekip & ekipman</span></div>
+      <div><b>Memnuniyet</b><span>Yoksa tekrar temizlik</span></div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="hesapla">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Anında fiyat hesapla</h2>
+        <p>Seçenekleri işaretleyin, fiyatınız anında görünür. Gördüğünüz fiyat nettir — sürpriz yok.</p>
+      </div>
+      <div class="calc-grid">
+        <div class="panel">
+          <div class="field">
+            <label>1 · Hizmet türü</label>
+            <div class="seg" id="segService">
+              <button data-svc="ev" class="active">🏠 Ev Temizliği</button>
+              <button data-svc="ofis">🏢 Ofis Temizliği</button>
+              <button data-svc="derin">✨ Derin Temizlik</button>
+              <button data-svc="tasindi">📦 Taşınma Sonrası</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>2 · Büyüklük <span class="hint">(yaklaşık metrekare)</span></label>
+            <div class="range-row">
+              <span>Alan</span><b><span id="m2val">80</span> m²</b>
+            </div>
+            <input type="range" id="m2" min="30" max="300" step="10" value="80">
+            <div class="range-scale"><span>30 m²</span><span>300 m²</span></div>
+          </div>
+
+          <div class="field">
+            <label>3 · Oda sayısı</label>
+            <div class="seg three" id="segRooms">
+              <button data-rooms="1">1 oda</button>
+              <button data-rooms="2" class="active">2 oda</button>
+              <button data-rooms="3">3 oda</button>
+              <button data-rooms="4">4 oda</button>
+              <button data-rooms="5">5 oda</button>
+              <button data-rooms="6">6+ oda</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>4 · Ek hizmetler <span class="hint">(isteğe bağlı)</span></label>
+            <div class="chips" id="chips"></div>
+          </div>
+
+          <div class="field">
+            <label>5 · Sıklık</label>
+            <div class="seg three" id="segFreq">
+              <button data-freq="1" class="active">Tek seferlik</button>
+              <button data-freq="2">2 haftada bir</button>
+              <button data-freq="4">Haftalık</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel total-card">
+          <div class="label">Tahmini Toplam</div>
+          <div class="total-price"><span id="priceVal">0</span><small> ₺</small></div>
+          <div class="total-note" id="freqNote">Tek seferlik temizlik</div>
+          <div class="breakdown" id="breakdown"></div>
+          <a class="btn btn-primary" href="#randevu" id="calcBookBtn">Bu fiyatla randevu al →</a>
+          <p class="total-note" style="margin:14px 0 0">Fiyatlar KDV dahildir. Kesin fiyat, ücretsiz keşif sonrası onaylanır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="randevu">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Randevunuzu oluşturun</h2>
+        <p>Formu doldurun, WhatsApp üzerinden anında bize ulaşsın. En kısa sürede teyit ediyoruz.</p>
+      </div>
+      <div class="book-grid">
+        <form class="panel" id="bookForm" novalidate>
+          <div class="two">
+            <div class="field">
+              <label>Ad Soyad <span class="req">*</span></label>
+              <input class="control" id="fName" type="text" placeholder="Adınız Soyadınız" autocomplete="name">
+            </div>
+            <div class="field">
+              <label>Telefon <span class="req">*</span></label>
+              <input class="control" id="fPhone" type="tel" placeholder="05xx xxx xx xx" autocomplete="tel">
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label>Tarih <span class="req">*</span></label>
+              <input class="control" id="fDate" type="date">
+            </div>
+            <div class="field">
+              <label>Saat</label>
+              <select class="control" id="fTime">
+                <option>09:00</option><option>10:00</option><option>11:00</option>
+                <option>12:00</option><option>13:00</option><option>14:00</option>
+                <option>15:00</option><option>16:00</option><option>17:00</option>
+                <option>18:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Hizmet</label>
+            <select class="control" id="fService">
+              <option value="Ev Temizliği">Ev Temizliği</option>
+              <option value="Ofis Temizliği">Ofis Temizliği</option>
+              <option value="Derin Temizlik">Derin Temizlik</option>
+              <option value="Taşınma Sonrası">Taşınma Sonrası</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Adres / Not</label>
+            <textarea class="control" id="fNote" placeholder="İlçe, mahalle veya özel istekleriniz..."></textarea>
+          </div>
+          <div class="form-note">🔒 Bilgileriniz yalnızca randevunuz için kullanılır, üçüncü kişilerle paylaşılmaz.</div>
+          <button class="btn btn-wa" type="submit" style="width:100%">💬 WhatsApp ile Gönder</button>
+        </form>
+
+        <div class="info-side">
+          <div class="info-card"><div class="ic">⏱️</div><div><h4>Esnek saatler</h4><p>Hafta içi 09:00–18:00, cumartesi 09:00–15:00. İhtiyacınıza göre planlıyoruz.</p></div></div>
+          <div class="info-card"><div class="ic">🛡️</div><div><h4>Sigortalı ekip</h4><p>Tüm çalışanlarımız sigortalı, referanslı ve eğitimlidir.</p></div></div>
+          <div class="info-card"><div class="ic">🧴</div><div><h4>Kaliteli malzeme</h4><p>Bebek ve evcil hayvan dostu, cilt dostu temizlik ürünleri kullanıyoruz.</p></div></div>
+          <div class="info-card"><div class="ic">✅</div><div><h4>Memnuniyet garantisi</h4><p>Beklentinizi karşılamazsak 48 saat içinde ücretsiz tekrar temizlik.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="nasil" style="background:var(--bg-alt)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Nasıl çalışır?</h2>
+        <p>Üç basit adımda pırıl pırıl bir mekân.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Fiyatını öğren</h3><p>Yukarıdaki hesaplayıcı ile saniyeler içinde net fiyatını gör.</p></div>
+        <div class="step"><div class="num">2</div><h3>Randevu oluştur</h3><p>Formu doldur, WhatsApp'tan bize ulaş. Uygun saati birlikte belirleyelim.</p></div>
+        <div class="step"><div class="num">3</div><h3>Gerisini bize bırak</h3><p>Ekip, belirlenen saatte gelir; işini titizlikle yapar. Sen sadece keyfini sür.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="iletisim">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top" style="color:#fff"><span class="logo-mark">✦</span> Pırıl</a>
+        <p>İstanbul genelinde ev ve ofis temizlik hizmeti. Güvenilir, sigortalı ve şeffaf fiyatlı.</p>
+      </div>
+      <div>
+        <h4>Hizmetler</h4>
+        <div class="foot-links">
+          <a href="#hizmetler">Ev Temizliği</a>
+          <a href="#hizmetler">Ofis Temizliği</a>
+          <a href="#hizmetler">Derin Temizlik</a>
+          <a href="#hizmetler">Taşınma Sonrası</a>
+        </div>
+      </div>
+      <div>
+        <h4>Şirket</h4>
+        <div class="foot-links">
+          <a href="#nasil">Nasıl Çalışır</a>
+          <a href="#hesapla">Fiyat Hesapla</a>
+          <a href="#randevu">Randevu</a>
+        </div>
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <div class="foot-links">
+          <a id="footWa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a href="mailto:merhaba@piril.com.tr">✉️ merhaba@piril.com.tr</a>
+          <span>📍 İstanbul, Türkiye</span>
+          <span>🕘 Hafta içi 09:00–18:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Pırıl Temizlik Hizmetleri. Tüm hakları saklıdır.</span>
+      <span>Gizlilik • KVKK • Hizmet Şartları</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== WhatsApp numarası (ülke kodu + numara, boşluksuz) ===== */
+const WA_NUMBER = "905000000000"; // <-- gerçek işletme numarası buraya yazılacak
+
+/* ===== Hizmet verisi ===== */
+const SERVICES = [
+  {key:"ev",    icon:"🏠", name:"Ev Temizliği",      desc:"Mutfak, banyo, odalar, koridor; tozdan paspasa günlük/haftalık temizlik.", from:650},
+  {key:"ofis",  icon:"🏢", name:"Ofis Temizliği",    desc:"Çalışma alanınızın düzeni ve hijyeni için esnek programlı ofis temizliği.", from:800},
+  {key:"derin", icon:"✨", name:"Derin Temizlik",    desc:"Gözle görünmeyen kirler için detaylı, uçtan uca dezenfektanlı temizlik.", from:1200},
+  {key:"tasindi",icon:"📦",name:"Taşınma Sonrası",   desc:"Yeni evinize/dairenize temiz ve hazır bir başlangıç.", from:1500},
+  {key:"cam",   icon:"🪟", name:"Cam & Balkon",      desc:"Camlar, balkon ve cephe yüzeylerinde lekesiz parlaklık.", from:300},
+  {key:"koltuk",icon:"🛋️", name:"Koltuk & Halı Yıkama", desc:"Makine ile profesyonel koltuk, halı ve yatak yıkama.", from:400},
+];
+
+const EXTRAS = [
+  {key:"cam",   label:"Cam & pencere", price:250},
+  {key:"firin", label:"Fırın içi",     price:180},
+  {key:"buz",   label:"Buzdolabı içi", price:180},
+  {key:"balkon",label:"Balkon",        price:150},
+  {key:"koltuk",label:"Koltuk yıkama", price:300},
+  {key:"dolap", label:"Dolap içi",     price:220},
+];
+
+/* baz fiyat: hizmet türü + m² birim + oda başı */
+const PRICING = {
+  ev:      {base:0,    perM2:6,   perRoom:120, label:"Ev Temizliği"},
+  ofis:    {base:200,  perM2:8,   perRoom:80,  label:"Ofis Temizliği"},
+  derin:   {base:700,  perM2:9,   perRoom:220, label:"Derin Temizlik"},
+  tasindi: {base:900,  perM2:10,  perRoom:250, label:"Taşınma Sonrası"},
+};
+
+const state = {svc:"ev", m2:80, rooms:2, extras:new Set(), freq:1};
+
+const $ = (id)=>document.getElementById(id);
+const fmt = (n)=> n.toLocaleString("tr-TR");
+
+/* ===== Hizmet kartları ===== */
+$("serviceCards").innerHTML = SERVICES.map(s=>`
+  <div class="svc">
+    <div class="svc-icon">${s.icon}</div>
+    <h3>${s.name}</h3>
+    <p>${s.desc}</p>
+    <div class="price-from">${fmt(s.from)} ₺'den başlayan fiyatlar</div>
+  </div>
+`).join("");
+
+/* ===== Ekstralar ===== */
+$("chips").innerHTML = EXTRAS.map(e=>`
+  <button type="button" class="chip" data-extra="${e.key}">
+    <span class="plus">+</span>${e.label} <b style="color:var(--brand-dark)">${fmt(e.price)}₺</b>
+  </button>
+`).join("");
+
+/* ===== Hesaplama ===== */
+function calc(){
+  const p = PRICING[state.svc];
+  const sizePart  = state.m2 * p.perM2;
+  const roomPart  = state.rooms * p.perRoom;
+  const extrasPart = [...state.extras].reduce((sum,k)=> sum + (EXTRAS.find(e=>e.key===k)?.price||0), 0);
+  let subtotal = p.base + sizePart + roomPart + extrasPart;
+
+  // periyodik indirim
+  let discountRate = 0;
+  if(state.freq===2) discountRate = 0.10;
+  if(state.freq===4) discountRate = 0.15;
+  const discount = Math.round(subtotal * discountRate);
+  const total = Math.round((subtotal - discount)/10)*10;
+
+  return {p, sizePart, roomPart, extrasPart, subtotal, discount, discountRate, total};
+}
+
+function render(){
+  const r = calc();
+  $("priceVal").textContent = fmt(r.total);
+
+  const freqText = state.freq===1 ? "Tek seferlik temizlik"
+    : state.freq===2 ? "2 haftada bir · %10 indirim"
+    : "Haftalık · %15 indirim";
+  $("freqNote").textContent = freqText;
+
+  const rows = [
+    `<div class="brow"><span>${r.p.label} tabanı</span><span>${fmt(r.p.base)} ₺</span></div>`,
+    `<div class="brow"><span>Alan (${state.m2} m²)</span><span>${fmt(r.sizePart)} ₺</span></div>`,
+    `<div class="brow"><span>Oda (${state.rooms})</span><span>${fmt(r.roomPart)} ₺</span></div>`,
+  ];
+  if(r.extrasPart>0) rows.push(`<div class="brow"><span>Ek hizmetler</span><span>${fmt(r.extrasPart)} ₺</span></div>`);
+  if(r.discount>0) rows.push(`<div class="brow disc"><span>Periyodik indirim (%${Math.round(r.discountRate*100)})</span><span>−${fmt(r.discount)} ₺</span></div>`);
+  rows.push(`<div class="brow total"><span>Toplam</span><span>${fmt(r.total)} ₺</span></div>`);
+  $("breakdown").innerHTML = rows.join("");
+}
+
+/* ===== Servis seçimi ===== */
+document.querySelectorAll("#segService button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("#segService button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    state.svc = btn.dataset.svc;
+    $("fService").value = PRICING[state.svc].label;
+    render();
+  });
+});
+
+/* ===== Oda seçimi ===== */
+document.querySelectorAll("#segRooms button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("#segRooms button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    state.rooms = Number(btn.dataset.rooms);
+    render();
+  });
+});
+
+/* ===== Sıklık ===== */
+document.querySelectorAll("#segFreq button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("#segFreq button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    state.freq = Number(btn.dataset.freq);
+    render();
+  });
+});
+
+/* ===== m² ===== */
+$("m2").addEventListener("input",(e)=>{
+  state.m2 = Number(e.target.value);
+  $("m2val").textContent = state.m2;
+  render();
+});
+
+/* ===== Ekstralar toggle ===== */
+$("chips").addEventListener("click",(e)=>{
+  const chip = e.target.closest(".chip");
+  if(!chip) return;
+  const key = chip.dataset.extra;
+  if(state.extras.has(key)){ state.extras.delete(key); chip.classList.remove("active"); }
+  else { state.extras.add(key); chip.classList.add("active"); }
+  render();
+});
+
+/* ===== Randevu formu -> WhatsApp ===== */
+$("bookForm").addEventListener("submit",(e)=>{
+  e.preventDefault();
+  const name = $("fName").value.trim();
+  const phone = $("fPhone").value.trim();
+  const date = $("fDate").value;
+  const time = $("fTime").value;
+  const service = $("fService").value;
+  const note = $("fNote").value.trim();
+  const price = $("priceVal").textContent;
+
+  if(!name){ return toast("Lütfen adınızı yazın."); }
+  if(phone.replace(/\D/g,"").length < 10){ return toast("Geçerli bir telefon girin."); }
+  if(!date){ return toast("Lütfen tarih seçin."); }
+
+  const msg =
+`Merhaba Pırıl! Randevu talebi:
+• Ad: ${name}
+• Telefon: ${phone}
+• Tarih/Saat: ${date} ${time}
+• Hizmet: ${service}
+• Tahmini Fiyat: ${price} ₺
+${note ? "• Adres/Not: " + note : ""}
+
+(agent pc)`;
+
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url,"_blank");
+  toast("WhatsApp açılıyor...");
+});
+
+$("calcBookBtn").addEventListener("click",()=>{
+  // hesaplanan hizmeti forma taşı
+  setTimeout(()=>{
+    $("fService").value = PRICING[state.svc].label;
+    toast(`Seçilen hizmet: ${PRICING[state.svc].label} · ${$("priceVal").textContent} ₺`);
+  }, 50);
+});
+
+/* ===== Footer WhatsApp ===== */
+$("footWa").href = `https://wa.me/${WA_NUMBER}`;
+
+/* ===== Toast ===== */
+let toastT;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(()=> t.classList.remove("show"), 3200);
+  return false;
+}
+
+/* ===== Diğer ===== */
+$("year").textContent = new Date().getFullYear();
+const today = new Date().toISOString().split("T")[0];
+$("fDate").min = today;
+
+const burger = $("burger");
+burger.addEventListener("click",()=>{
+  const nav = document.querySelector(".nav-links");
+  const shown = nav.style.display === "flex";
+  nav.style.display = shown ? "" : "flex";
+  nav.style.position = "absolute";
+  nav.style.top = "72px"; nav.style.left = "0"; nav.style.right = "0";
+  nav.style.flexDirection = "column"; nav.style.background = "#fff";
+  nav.style.padding = shown ? "" : "16px 22px";
+  nav.style.borderBottom = "1px solid var(--line)";
+});
+
+render();
+</script>
+</body>
+</html>
